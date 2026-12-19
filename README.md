@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-c403a5178239279b**
+
+[Dataset website](https://earino.github.io/factory-aphis-awa-next-routine-violation/versions/v-c403a5178239279b/) · [GitHub release](https://github.com/earino/factory-aphis-awa-next-routine-violation/releases/tag/v-c403a5178239279b) · [Hugging Face](https://huggingface.co/datasets/earino/factory-aphis-awa-next-routine-violation/tree/v-c403a5178239279b) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: e7e42c7496b9e2f5d659b479a90e29a604b634475acc37357adc7056ae6828b2
+<!-- /dataset-factory:links -->
+
 # Will a USDA-licensed animal facility's next routine Animal Welfare Act inspection find a noncompliant item?
 
 Given a facility's most recent routine Animal Welfare Act inspection record, will its next routine inspection find at least one noncompliant item?
