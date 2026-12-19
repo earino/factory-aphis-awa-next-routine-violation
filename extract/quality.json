@@ -1,0 +1,411 @@
+{
+  "carry_columns": [],
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only the three declared CSVs are written; no auxiliary evaluation files or fixture labels are shipped.",
+      "probes": [],
+      "rationale": "One row per facility; no target-derived group rates are used as features."
+    },
+    "feature_evidence": {
+      "current_quarter": {
+        "availability": "Derived from the selected inspection date and known at the decision instant.",
+        "source": "DLP web_inspectionDate",
+        "status": "verified"
+      },
+      "current_year": {
+        "availability": "Derived from the selected inspection date and known at the decision instant.",
+        "source": "DLP web_inspectionDate",
+        "status": "verified"
+      },
+      "customer_state": {
+        "availability": "Static address attribute present on the selected row; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, customer_state field",
+        "status": "assumed"
+      },
+      "days_since_prior": {
+        "availability": "Derived from inspection dates; historical real-time availability of the prior report is assumed.",
+        "source": "DLP combined inspections CSV, selected and prior web_inspectionDate fields",
+        "status": "assumed"
+      },
+      "facility_id": {
+        "availability": "Constructed from fields in the current snapshot; present for selected rows. Historical key stability is assumed.",
+        "source": "DLP combined inspections CSV, web_customerNumber and pdf_site_id fields",
+        "status": "assumed"
+      },
+      "license_type": {
+        "availability": "Static attribute present on the selected row; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, licenseType field; APHIS class documentation",
+        "status": "assumed"
+      },
+      "prior_animals_total": {
+        "availability": "Known from the prior routine inspection report; missing values remain blank.",
+        "source": "DLP combined inspections CSV, prior inspection pdf_animals_total field",
+        "status": "assumed"
+      },
+      "prior_any_nci": {
+        "availability": "Computed only from a strictly prior routine inspection; current inspection counts are not used. Historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_direct, web_critical, and web_nonCritical fields",
+        "status": "assumed"
+      },
+      "prior_critical_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_critical field",
+        "status": "assumed"
+      },
+      "prior_direct_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_direct field",
+        "status": "assumed"
+      },
+      "prior_inspection_count": {
+        "availability": "Computed from earlier routine records; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, inspection history dates",
+        "status": "assumed"
+      },
+      "prior_noncritical_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_nonCritical field",
+        "status": "assumed"
+      },
+      "prior_teachable_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_teachableMoments field",
+        "status": "assumed"
+      },
+      "web_inspectionDate": {
+        "availability": "Observed in the current snapshot; selected rows require a parseable date.",
+        "source": "DLP combined inspections CSV, web_inspectionDate field",
+        "status": "verified"
+      }
+    },
+    "limitations": [
+      "The DLP CSV is a third-party scrape and PDF parse of APHIS reports; extraction errors and occasional wrong-PDF links are possible.",
+      "APHIS posts inspection reports with a lag, so the most recent months can be incomplete; the documented release ends at 2024-12-31.",
+      "Inspection frequency is risk-based and targeted by compliance history, so the sample is not a random audit of all facilities and the label is conditional on being inspected.",
+      "Prior inspection NCI counts are lagged outcomes; the task is a forward prediction, not a causal estimate of the effect of prior violations.",
+      "The binary label pools direct, critical, and non-critical NCIs and does not distinguish severity; teachable moments are excluded.",
+      "The source contains facility names and addresses; released features exclude names and street addresses, but the source is business-identifying.",
+      "The combined CSV is CC BY-SA 4.0; redistribution of derived data must preserve attribution and share-alike.",
+      "The data are current-vintage retrospective and do not prove that the same fields were available in real time at each historical inspection.",
+      "The one-per-facility random sample discards repeat inspections and does not model within-facility dynamics beyond the single prior record.",
+      "Selected facilities whose current NCI counts are indeterminate are excluded rather than assigned a negative label.",
+      "No publication dates or reporting lag are known; timing observations are empty rather than invented."
+    ],
+    "selection": {
+      "evidence": "One selected routine inspection per facility with a strictly prior routine inspection; split by selected web_inspectionDate into fixed half-open windows. Current inspection NCI counts are used only for the label.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "Current main-branch DLP combined inspections CSV; source documentation says the release ends at 2024-12-31.",
+      "kind": "current_snapshot"
+    }
+  },
+  "event_key_column": "web_inspectionDate",
+  "features": [
+    "prior_any_nci",
+    "prior_direct_count",
+    "prior_critical_count",
+    "prior_noncritical_count",
+    "prior_teachable_count",
+    "days_since_prior",
+    "prior_animals_total",
+    "prior_inspection_count",
+    "license_type",
+    "customer_state",
+    "current_year",
+    "current_quarter"
+  ],
+  "features_documented_at": "prediction_time",
+  "high_cardinality_columns": [
+    "facility_id",
+    "web_inspectionDate"
+  ],
+  "id_columns": [
+    "facility_id"
+  ],
+  "label_source_columns": [
+    "web_direct",
+    "web_critical",
+    "web_nonCritical"
+  ],
+  "measurements": [
+    {
+      "column": "web_direct",
+      "frame": "selected inspection report field; direct noncompliant item count",
+      "unit": "NCI count"
+    },
+    {
+      "column": "web_critical",
+      "frame": "selected inspection report field; critical noncompliant item count",
+      "unit": "NCI count"
+    },
+    {
+      "column": "web_nonCritical",
+      "frame": "selected inspection report field; non-critical noncompliant item count",
+      "unit": "NCI count"
+    },
+    {
+      "column": "pdf_animals_total",
+      "frame": "prior routine inspection report; total animals recorded",
+      "unit": "animals"
+    },
+    {
+      "column": "days_since_prior",
+      "frame": "calendar days between prior and selected routine inspection dates",
+      "unit": "days"
+    }
+  ],
+  "name": "aphis-awa-next-routine-violation",
+  "positive_label": 1,
+  "post_hoc_columns": [
+    "web_direct",
+    "web_critical",
+    "web_nonCritical"
+  ],
+  "source": {
+    "dataset_id": "aphis-awa-next-routine-violation",
+    "evidence": [
+      {
+        "claim": "The DLP publishes a CSV of every AWA inspection going back to 2014, including date, entity, inspection type, violation counts, license number, and license type.",
+        "quote": "A CSV spreadsheet of every inspection (date, entity, inspection type, violation counts, license number, license type) going back to 2014.",
+        "url": "https://www.data-liberation-project.org/datasets/aphis-inspection-reports/"
+      },
+      {
+        "claim": "The core CSV has one row per inspection report.",
+        "quote": "The file data/combined/inspections.csv represents each inspection report collected by the code in this repository.",
+        "url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/README.md"
+      },
+      {
+        "claim": "Routine inspections are unannounced compliance inspections of AWA licensees and registrants.",
+        "quote": "routine, unannounced compliance inspections of all entities to make sure they are adhering to the Federal standards and regulations",
+        "url": "https://www.aphis.usda.gov/awa/annual-inspection-reports"
+      },
+      {
+        "claim": "A direct NCI is a critical noncompliance currently having a serious or severe adverse effect on the animal.",
+        "quote": "A Direct noncompliance is a Critical noncompliance that is currently having a serious or severe adverse effect on the health and well-being of the animal.",
+        "url": "https://www.aphis.usda.gov/sites/default/files/animal-welfare-inspection-guide.pdf"
+      },
+      {
+        "claim": "The combined data files are CC BY-SA 4.0; raw data and PDFs are public domain.",
+        "quote": "The raw data files and PDFs are public domain. All other data files are available under Creative Commons CC BY-SA 4.0 license terms.",
+        "url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/README.md"
+      },
+      {
+        "claim": "APHIS uses class letters for license and registration types, including Class R for research.",
+        "quote": "New Registration Application Research (Class R)",
+        "url": "https://www.aphis.usda.gov/awa/apply"
+      }
+    ],
+    "source": {
+      "attribution": "Data Liberation Project and Big Local News, APHIS Inspection Reports (CC BY-SA 4.0), derived from USDA APHIS Animal Care inspection records.",
+      "citation": "",
+      "documentation_url": "https://github.com/data-liberation-project/aphis-inspection-reports",
+      "license": "CC BY-SA 4.0 for the combined CSV; underlying APHIS inspection records and PDFs are U.S. Government public domain (17 U.S.C. \u00a7 105)",
+      "publisher": "Data Liberation Project and Big Local News (derived from USDA APHIS Animal Care records)",
+      "redistribution": true,
+      "terms_excerpt": "The raw data files and PDFs are public domain. All other data files are available under Creative Commons CC BY-SA 4.0 license terms.",
+      "terms_url": "https://github.com/data-liberation-project/aphis-inspection-reports#licensing",
+      "urls": [
+        "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/data/combined/inspections.csv"
+      ]
+    },
+    "title": "Will a USDA-licensed animal facility's next routine Animal Welfare Act inspection find a noncompliant item?",
+    "verdict": "ready"
+  },
+  "split_windows": {
+    "eval": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2021-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2025-01-01T00:00:00.000",
+      "start": "2023-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2021-01-01T00:00:00.000",
+      "start": "2018-01-01T00:00:00.000"
+    }
+  },
+  "target": "any_nci",
+  "task": {
+    "decision_user": "USDA APHIS Animal Care inspection scheduler",
+    "features": [
+      {
+        "availability": "Known from the prior routine inspection report, which precedes the selected inspection; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Whether the most recent prior routine inspection recorded at least one direct, critical, or non-critical noncompliant item.",
+        "name": "prior_any_nci"
+      },
+      {
+        "availability": "Known from the prior report web_direct field; missing values remain blank.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of direct NCIs at the most recent prior routine inspection.",
+        "name": "prior_direct_count"
+      },
+      {
+        "availability": "Known from the prior report web_critical field; missing values remain blank.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of critical NCIs at the most recent prior routine inspection.",
+        "name": "prior_critical_count"
+      },
+      {
+        "availability": "Known from the prior report web_nonCritical field; missing values remain blank.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of non-critical NCIs at the most recent prior routine inspection.",
+        "name": "prior_noncritical_count"
+      },
+      {
+        "availability": "Known from the prior report web_teachableMoments field; missing values remain blank.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of teachable-moment items at the most recent prior routine inspection.",
+        "name": "prior_teachable_count"
+      },
+      {
+        "availability": "Both dates are known at the selected inspection date; positive by construction.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Calendar days between the prior routine inspection date and the selected routine inspection date.",
+        "name": "days_since_prior"
+      },
+      {
+        "availability": "Known from the prior report; missing values remain blank.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Total animals recorded in the prior routine inspection pdf_animals_total field.",
+        "name": "prior_animals_total"
+      },
+      {
+        "availability": "Known from inspection history at the selected date.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of routine inspection records for the facility strictly before the selected inspection date.",
+        "name": "prior_inspection_count"
+      },
+      {
+        "availability": "Static license attribute; assumed available before the inspection.",
+        "evidence_url": "https://www.aphis.usda.gov/awa/apply",
+        "meaning": "APHIS certificate class from the selected row licenseType field, such as A or B dealer, C exhibitor, R research, H or T transporter.",
+        "name": "license_type"
+      },
+      {
+        "availability": "Static address attribute; assumed available before the inspection.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "State or territory from the selected row customer_state field.",
+        "name": "customer_state"
+      },
+      {
+        "availability": "Known at the decision instant.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Calendar year of the selected routine inspection date.",
+        "name": "current_year"
+      },
+      {
+        "availability": "Known at the decision instant.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Calendar quarter of the selected routine inspection date.",
+        "name": "current_quarter"
+      }
+    ],
+    "outcome_horizon": "The selected routine inspection itself; findings are recorded on the inspection date.",
+    "population": "Facilities with at least two routine AWA inspections in the DLP panel and a determinate selected-inspection NCI count, one selected inspection per facility, where the selected inspection is a routine inspection with a prior routine inspection and falls between 2018-01-01 and 2024-12-31.",
+    "prediction_time": "The date of the selected routine inspection (web_inspectionDate), before the inspector records current findings; predictors are the most recent prior routine inspection report fields and static license attributes.",
+    "question": "Will a USDA-licensed animal facility's selected routine Animal Welfare Act inspection find at least one noncompliant item?",
+    "simple_references": "Majority class (no NCI); persistence (prior_any_nci); prior direct and critical counts; license-type and state base rates; calendar year and quarter controls.",
+    "split_policy": "One row per facility. Fixed-seed (20241204) random selection of one eligible routine inspection per facility. Assign by selected inspection date using half-open windows: train 2018-01-01 through 2020-12-31; eval 2021-01-01 through 2022-12-31; holdout 2023-01-01 through 2024-12-31. No facility appears in more than one split. All predictors are strictly prior to the selected inspection.",
+    "target": "1 if the selected routine inspection report records web_direct + web_critical + web_nonCritical > 0; 0 if all three counts are known to be zero; rows with indeterminate counts are excluded and are never labeled 0. web_teachableMoments is not part of the label.",
+    "usefulness": "The prior inspection record is a strong but imperfect signal: direct and critical NCIs are relatively rare, non-critical NCIs are common, and inspection frequency is risk-based. A model must combine prior severity, recency, facility class, and seasonality to beat persistence and base-rate controls. This supports prioritizing which facilities to inspect next with limited inspector capacity."
+  },
+  "time_column": "web_inspectionDate",
+  "timing": {
+    "features": {
+      "period": null,
+      "published_days_after_period_end": null,
+      "source_kind": "administrative_record"
+    },
+    "observations": [],
+    "prediction_instant": {
+      "citation": "Selected web_inspectionDate; no historical publication timestamp or reporting lag is available in the supplied evidence.",
+      "days_after_period_end": null,
+      "kind": "event_time",
+      "period": null
+    },
+    "row_selection": {
+      "fields": [
+        "pdf_insp_type",
+        "web_inspectionDate",
+        "web_customerNumber",
+        "pdf_site_id"
+      ],
+      "rule": "Routine inspections with a strictly prior routine inspection for the same facility; selected inspection dates in 2018-01-01 through 2024-12-31; one fixed-seed selected inspection per facility; current inspection NCI counts are used only for the label."
+    }
+  },
+  "title": "Will a USDA-licensed animal facility's next routine Animal Welfare Act inspection find a noncompliant item?",
+  "unit_validation": {
+    "checks": 2,
+    "mismatches": 0,
+    "source": "source-checks.json: unit checks",
+    "evidence_sha256": "947c03ba86a422559c1aeaa8d14e367a09dc3e1873116d10b6e6be23197c7a1a"
+  },
+  "splits": {
+    "train": "public/train.csv",
+    "eval": "public/eval.csv",
+    "holdout": "private/holdout.csv"
+  },
+  "expected_duplicate_ids": 0,
+  "positive_events": {
+    "train": {
+      "positives": 346,
+      "distinct_events": 239
+    },
+    "eval": {
+      "positives": 389,
+      "distinct_events": 249
+    },
+    "holdout": {
+      "positives": 620,
+      "distinct_events": 328
+    }
+  },
+  "adversarial_battery": {
+    "version": "1.0.0",
+    "ok": true,
+    "input_digest": "db39f1957f5ded04d0b6cf34b5512db2696f41a5be005edc34ef9878d53326d1",
+    "code": {
+      "artifact_scrub.py": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "leakage_battery.py": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "recovery_recipes.py": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "freeze_sha256": "5afeec5f33a60cd8b4aed2c4009870fc76b3df54ddc06870600140f232c37a64",
+    "all_results_sha256": "6e2b50c3bef76d77c370a1a80facdad53b9a2706cca8b72071056738c526f9cd",
+    "detail_files": {
+      "results-0000.jsonl": {
+        "sha256": "77b0cf7c28f7f384c916eb4ed07b72bf325b490a9e12524f5b84eee99bf859be",
+        "bytes": 82943
+      }
+    },
+    "exact": [],
+    "failures": [],
+    "flags": [],
+    "flag_count": 0,
+    "attempted": {
+      "statistical": 126,
+      "supervised": 420
+    },
+    "constant_or_uncovered": {
+      "statistical": 42,
+      "supervised": 190
+    },
+    "scope": {
+      "donors": [
+        "self",
+        "all"
+      ],
+      "exploratory_keys": 8,
+      "exploratory_operands": 8,
+      "max_columns": 128,
+      "scored_labels_read": false,
+      "tokens_per_column": 80,
+      "train_labels": "supervised controls only"
+    }
+  }
+}

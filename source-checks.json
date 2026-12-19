@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "check": "required source fields present",
+      "observed": "[\"web_certNumber\", \"web_certType\", \"web_city\", \"web_critical\", \"web_customerNumber\", \"web_direct\", \"web_inspectionDate\", \"web_legalName\", \"web_nonCritical\", \"web_reportLink\", \"web_siteName\", \"web_state\", \"web_teachableMoments\", \"web_zip\", \"hash_id\", \"discovered\", \"pdf_insp_id\", \"pdf_layout\", \"pdf_customer_id\", \"pdf_customer_name\", \"pdf_customer_addr\", \"pdf_certificate\", \"pdf_site_id\", \"pdf_site_name\", \"pdf_insp_type\", \"pdf_date\", \"pdf_report_date\", \"pdf_animals_total\", \"doccloud_url\", \"licenseType\", \"customer_state\"]",
+      "expected": "all publisher fields used by the frozen task are present in the live header",
+      "passed": true
+    },
+    {
+      "check": "downloaded file final record width",
+      "observed": "31",
+      "expected": "equals header width 31 so the local copy is not truncated",
+      "passed": true
+    },
+    {
+      "check": "source rows read",
+      "observed": "122507",
+      "expected": "a nonempty publisher CSV",
+      "passed": true
+    },
+    {
+      "check": "pdf inspection type tallies",
+      "observed": "{\"routine_rows\": 91497, \"non_routine_rows\": 31010}",
+      "expected": "routine rows retained; other inspection types recorded without aborting",
+      "passed": true
+    },
+    {
+      "check": "routine inspection date parsing",
+      "observed": "0",
+      "expected": "only routine rows with a parseable inspection date are used",
+      "passed": true
+    },
+    {
+      "check": "facility key completeness",
+      "observed": "1",
+      "expected": "routine rows without a customer number and site id are dropped and counted",
+      "passed": true
+    },
+    {
+      "check": "documented licence class coverage",
+      "observed": "[\"A\", \"B\", \"C\", \"H\", \"R\", \"T\"]",
+      "expected": "at least one documented APHIS certificate class from A, B, C, R, H, T appears in routine inspections",
+      "passed": true
+    },
+    {
+      "check": "indeterminate current outcomes excluded",
+      "observed": "0",
+      "expected": "rows with unknown current counts are dropped and never labelled zero",
+      "passed": true
+    },
+    {
+      "check": "selected rows have a strictly earlier routine record",
+      "observed": "0",
+      "expected": "zero unmatched prior records after the facility and date join",
+      "passed": true
+    },
+    {
+      "check": "prior report count units",
+      "observed": "[{\"column\": \"prior_direct_count\", \"non_null\": 10632, \"min\": 0.0, \"max\": 7.0, \"invalid\": 0}, {\"column\": \"prior_critical_count\", \"non_null\": 10632, \"min\": 0.0, \"max\": 3.0, \"invalid\": 0}, {\"column\": \"prior_noncritical_count\", \"non_null\": 10632, \"min\": 0.0, \"max\": 18.0, \"invalid\": 0}, {\"column\": \"prior_teachable_count\", \"non_null\": 10632, \"min\": 0.0, \"max\": 7.0, \"invalid\": 0}, {\"column\": \"prior_animals_total\", \"non_null\": 10632, \"min\": 0.0, \"max\": 64488.0, \"invalid\": 0}]",
+      "expected": "prior NCI and animal counts are nonnegative whole numbers",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "days since prior inspection units",
+      "observed": "{\"column\": \"days_since_prior\", \"non_null\": 10632, \"min\": 1.0, \"max\": 3764.0, \"invalid\": 0}",
+      "expected": "calendar days between inspections are strictly positive whole days",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "target is binary zero or one",
+      "observed": "[0, 1]",
+      "expected": "exactly 0 and 1 with no missing values",
+      "passed": true
+    },
+    {
+      "check": "facility identifiers unique",
+      "observed": "0",
+      "expected": "zero duplicate facility identifiers",
+      "passed": true
+    },
+    {
+      "check": "shipped columns exact",
+      "observed": "[\"facility_id\", \"web_inspectionDate\", \"any_nci\", \"prior_any_nci\", \"prior_direct_count\", \"prior_critical_count\", \"prior_noncritical_count\", \"prior_teachable_count\", \"days_since_prior\", \"prior_animals_total\", \"prior_inspection_count\", \"license_type\", \"customer_state\", \"current_year\", \"current_quarter\"]",
+      "expected": "declared identifier, time, target and feature names in every split",
+      "passed": true
+    },
+    {
+      "check": "feature non-null coverage",
+      "observed": "{\"prior_any_nci\": 10632, \"prior_direct_count\": 10632, \"prior_critical_count\": 10632, \"prior_noncritical_count\": 10632, \"prior_teachable_count\": 10632, \"days_since_prior\": 10632, \"prior_animals_total\": 10632, \"prior_inspection_count\": 10632, \"license_type\": 10614, \"customer_state\": 10632, \"current_year\": 10632, \"current_quarter\": 10632}",
+      "expected": "each declared feature has at least one observed value; blanks are not zero-filled",
+      "passed": true
+    },
+    {
+      "check": "scored label fields are not shipped as features",
+      "observed": "[]",
+      "expected": "no current-inspection NCI count appears in the feature list",
+      "passed": true
+    },
+    {
+      "check": "splits share no facility",
+      "observed": "{}",
+      "expected": "no facility identifier appears in more than one split",
+      "passed": true
+    },
+    {
+      "check": "split nonempty train",
+      "observed": "4856",
+      "expected": "nonempty split",
+      "passed": true
+    },
+    {
+      "check": "split window train",
+      "observed": "2018-01-02 00:00:00 to 2020-12-30 00:00:00",
+      "expected": "half-open window starting 2018-01-01 and ending before 2021-01-01",
+      "passed": true
+    },
+    {
+      "check": "split target binary train",
+      "observed": "[0, 1]",
+      "expected": "binary 0 and 1 target with no missing values",
+      "passed": true
+    },
+    {
+      "check": "split nonempty eval",
+      "observed": "2666",
+      "expected": "nonempty split",
+      "passed": true
+    },
+    {
+      "check": "split window eval",
+      "observed": "2021-01-05 00:00:00 to 2022-12-31 00:00:00",
+      "expected": "half-open window starting 2021-01-01 and ending before 2023-01-01",
+      "passed": true
+    },
+    {
+      "check": "split target binary eval",
+      "observed": "[0, 1]",
+      "expected": "binary 0 and 1 target with no missing values",
+      "passed": true
+    },
+    {
+      "check": "split nonempty holdout",
+      "observed": "3110",
+      "expected": "nonempty split",
+      "passed": true
+    },
+    {
+      "check": "split window holdout",
+      "observed": "2023-01-03 00:00:00 to 2024-12-31 00:00:00",
+      "expected": "half-open window starting 2023-01-01 and ending before 2025-01-01",
+      "passed": true
+    },
+    {
+      "check": "split target binary holdout",
+      "observed": "[0, 1]",
+      "expected": "binary 0 and 1 target with no missing values",
+      "passed": true
+    }
+  ]
+}

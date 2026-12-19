@@ -1,0 +1,403 @@
+{
+  "schema": "factory-1",
+  "dataset": "aphis-awa-next-routine-violation",
+  "version": "v-c403a5178239279b",
+  "artifact_version": "e7e42c7496b9e2f5d659b479a90e29a604b634475acc37357adc7056ae6828b2",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "sha256": "a56e69a32b07ab7d9f4b7af364cc50c0db416a87f21a7bc4f28c34b4193bbb96",
+      "bytes": 891,
+      "asset_name": "LICENSE-EVIDENCE.json"
+    },
+    "LICENSE.md": {
+      "sha256": "b1357cedc4ee4e9f63b019970a413b1f84e41c363a2613664be790c161ce9404",
+      "bytes": 1239,
+      "asset_name": "LICENSE.md"
+    },
+    "README.md": {
+      "sha256": "20f38868808a863afaaf4e16e88ef90621f324aff1c31e95902efe8ba4a64115",
+      "bytes": 4921,
+      "asset_name": "README.md"
+    },
+    "SOURCES.json": {
+      "sha256": "07de121873f45703f5002540ad69bffe217356fe2a4ac92f6432ba8b7e600c74",
+      "bytes": 1000,
+      "asset_name": "SOURCES.json"
+    },
+    "evaluation.json": {
+      "sha256": "e30c01edbf39568bd1e2f4404754b780399798c12fd8e664756749502e82aa0c",
+      "bytes": 2523,
+      "asset_name": "evaluation.json"
+    },
+    "extract/meta.json": {
+      "sha256": "cd9c8459298dfaa2ffef14a806f268c6575a52a8cc6bd7a22241c91a53bab33e",
+      "bytes": 1672,
+      "asset_name": "extract__meta.json"
+    },
+    "extract/private/holdout.csv": {
+      "sha256": "8bac223c817d8dba1114eabfe67c51c2894f28a7c248c046471976f16c301c83",
+      "bytes": 170095,
+      "asset_name": "extract__private__holdout.csv"
+    },
+    "extract/public/eval.csv": {
+      "sha256": "8f3e003bbfb742531d2c7a8f39eb0de03677ce56709dd58341c8a8b9d01cc9a3",
+      "bytes": 144636,
+      "asset_name": "extract__public__eval.csv"
+    },
+    "extract/public/train.csv": {
+      "sha256": "1fbbf1fbd9bff163b9b4e91f47cdb7fc3eff4257ab2243bc5a65cdd1e30513c7",
+      "bytes": 262167,
+      "asset_name": "extract__public__train.csv"
+    },
+    "extract/quality.json": {
+      "sha256": "4f1f0a59e36154ec0bf6fd7be754583503ff2bb0b318ad9848ce7eaee063b20a",
+      "bytes": 21254,
+      "asset_name": "extract__quality.json"
+    },
+    "get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "get_dataset.py"
+    },
+    "qualification.json": {
+      "sha256": "1076f0ccc8e620d4d1472c9acd423405f9ede3aa7208a7e16d00e32b1222911a",
+      "bytes": 16948,
+      "asset_name": "qualification.json"
+    },
+    "reproduction/LICENSE-CC0-1.0.txt": {
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048,
+      "asset_name": "reproduction__LICENSE-CC0-1.0.txt"
+    },
+    "reproduction/LICENSE-MIT.txt": {
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c",
+      "bytes": 1124,
+      "asset_name": "reproduction__LICENSE-MIT.txt"
+    },
+    "reproduction/artifact_scrub.py": {
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68",
+      "bytes": 11369,
+      "asset_name": "reproduction__artifact_scrub.py"
+    },
+    "reproduction/build.py": {
+      "sha256": "247273f6f7e7075bca5e01a8555d78aab8bf78efe88cefa14385be346bf9f8db",
+      "bytes": 18510,
+      "asset_name": "reproduction__build.py"
+    },
+    "reproduction/construction.json": {
+      "sha256": "d60ec6f5488f4fbb633fe8e9c4c2ae45461d3a7852f28868f7d7fc61c3e6ef2d",
+      "bytes": 24703,
+      "asset_name": "reproduction__construction.json"
+    },
+    "reproduction/dataset_package.py": {
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327",
+      "bytes": 7927,
+      "asset_name": "reproduction__dataset_package.py"
+    },
+    "reproduction/dataset_run.py": {
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57",
+      "bytes": 12381,
+      "asset_name": "reproduction__dataset_run.py"
+    },
+    "reproduction/get_dataset.py": {
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48",
+      "bytes": 3680,
+      "asset_name": "reproduction__get_dataset.py"
+    },
+    "reproduction/leakage_battery.py": {
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3",
+      "bytes": 17379,
+      "asset_name": "reproduction__leakage_battery.py"
+    },
+    "reproduction/provenance.json": {
+      "sha256": "308c2c10179775021340b449ae16702f96a833d98c5be9dcb21b35c65b01a69b",
+      "bytes": 573,
+      "asset_name": "reproduction__provenance.json"
+    },
+    "reproduction/qualify_dataset.py": {
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b",
+      "bytes": 66067,
+      "asset_name": "reproduction__qualify_dataset.py"
+    },
+    "reproduction/recovery_recipes.py": {
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e",
+      "bytes": 17609,
+      "asset_name": "reproduction__recovery_recipes.py"
+    },
+    "reproduction/requirements.txt": {
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0",
+      "bytes": 160,
+      "asset_name": "reproduction__requirements.txt"
+    },
+    "reproduction/source.json": {
+      "sha256": "05d68233518d1d82c125bf2dbc9bda19ea3070e168109de599e08497a7204f06",
+      "bytes": 15197,
+      "asset_name": "reproduction__source.json"
+    },
+    "reproduction/source_io.py": {
+      "sha256": "4523814fd66138392398b04bf4b9e880a188c5146b035717d61fb4f2e35a7265",
+      "bytes": 6405,
+      "asset_name": "reproduction__source_io.py"
+    },
+    "reproduction/train.py": {
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+      "bytes": 2500,
+      "asset_name": "reproduction__train.py"
+    },
+    "reproduction/validate.py": {
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+      "bytes": 1277,
+      "asset_name": "reproduction__validate.py"
+    },
+    "reproduction/validate.sh": {
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d",
+      "bytes": 482,
+      "asset_name": "reproduction__validate.sh"
+    },
+    "source-checks.json": {
+      "sha256": "947c03ba86a422559c1aeaa8d14e367a09dc3e1873116d10b6e6be23197c7a1a",
+      "bytes": 6892,
+      "asset_name": "source-checks.json"
+    },
+    "source-snapshot.tar.gz": {
+      "sha256": "62c351e8568e5adc764651a90ad4d0cb3dc67dfc226309a3a3de4769bf3ca178",
+      "bytes": 13903380,
+      "asset_name": "source-snapshot.tar.gz"
+    },
+    "verify_dataset.py": {
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834",
+      "bytes": 1276,
+      "asset_name": "verify_dataset.py"
+    }
+  },
+  "source": {
+    "attribution": "Data Liberation Project and Big Local News, APHIS Inspection Reports (CC BY-SA 4.0), derived from USDA APHIS Animal Care inspection records.",
+    "citation": "",
+    "documentation_url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/README.md",
+    "license": "CC BY-SA 4.0 for the combined CSV; underlying APHIS inspection records and PDFs are U.S. Government works that are public domain in the United States under 17 U.S.C. \u00a7 105",
+    "publisher": "Data Liberation Project and Big Local News (derived from USDA APHIS Animal Care records)",
+    "redistribution": true,
+    "terms_excerpt": "The raw data files (in `data/fetched`) and PDFs are public domain. All other data files are available under Creative Commons' [CC BY-SA 4.0 license terms](https://creativecommons.org/licenses/by-sa/4.0/).",
+    "terms_url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/README.md",
+    "urls": [
+      "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/data/combined/inspections.csv"
+    ]
+  },
+  "task": {
+    "decision_user": "USDA APHIS Animal Care inspection scheduler",
+    "features": [
+      {
+        "availability": "Computed only from a strictly prior routine inspection; current inspection counts are not used. Historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Whether the most recent prior routine inspection recorded at least one direct, critical, or non-critical noncompliant item.",
+        "name": "prior_any_nci"
+      },
+      {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of direct NCIs at the most recent prior routine inspection.",
+        "name": "prior_direct_count"
+      },
+      {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of critical NCIs at the most recent prior routine inspection.",
+        "name": "prior_critical_count"
+      },
+      {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of non-critical NCIs at the most recent prior routine inspection.",
+        "name": "prior_noncritical_count"
+      },
+      {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of teachable-moment items at the most recent prior routine inspection.",
+        "name": "prior_teachable_count"
+      },
+      {
+        "availability": "Derived from inspection dates; historical real-time availability of the prior report is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Calendar days between the prior routine inspection date and the selected routine inspection date.",
+        "name": "days_since_prior"
+      },
+      {
+        "availability": "Known from the prior routine inspection report; missing values remain blank.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Total animals recorded in the prior routine inspection pdf_animals_total field.",
+        "name": "prior_animals_total"
+      },
+      {
+        "availability": "Computed from earlier routine records; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Number of routine inspection records for the facility strictly before the selected inspection date.",
+        "name": "prior_inspection_count"
+      },
+      {
+        "availability": "Static attribute present on the selected row; historical real-time availability is assumed.",
+        "evidence_url": "https://www.aphis.usda.gov/awa/apply",
+        "meaning": "APHIS certificate class from the selected row licenseType field, such as A or B dealer, C exhibitor, R research, H or T transporter.",
+        "name": "license_type"
+      },
+      {
+        "availability": "Static address attribute present on the selected row; historical real-time availability is assumed.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "State or territory from the selected row customer_state field.",
+        "name": "customer_state"
+      },
+      {
+        "availability": "Derived from the selected inspection date and known at the decision instant.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Calendar year of the selected routine inspection date.",
+        "name": "current_year"
+      },
+      {
+        "availability": "Derived from the selected inspection date and known at the decision instant.",
+        "evidence_url": "https://github.com/data-liberation-project/aphis-inspection-reports#data-dictionary",
+        "meaning": "Calendar quarter of the selected routine inspection date.",
+        "name": "current_quarter"
+      }
+    ],
+    "outcome_horizon": "The selected routine inspection itself; findings are recorded on the inspection date.",
+    "population": "Facilities with at least two routine AWA inspections in the DLP panel and a determinate selected-inspection NCI count, one selected inspection per facility, where the selected inspection is a routine inspection with a prior routine inspection and falls between 2018-01-01 and 2024-12-31.",
+    "prediction_time": "The date of the selected routine inspection (web_inspectionDate), before the inspector records current findings; predictors are the most recent prior routine inspection report fields and static license attributes.",
+    "question": "Given a facility's most recent routine Animal Welfare Act inspection record, will its next routine inspection find at least one noncompliant item?",
+    "simple_references": "Majority class (no NCI); persistence (prior_any_nci); prior direct and critical counts; license-type and state base rates; calendar year and quarter controls.",
+    "split_policy": "One row per facility. Fixed-seed (20241204) random selection of one eligible routine inspection per facility. Assign by the selected inspection date: train 2018-01-01 to 2020-12-31; eval 2021-01-01 to 2022-12-31; holdout 2023-01-01 to 2024-12-31. Exclude selected inspections outside those windows. No facility appears in more than one split. No embargo is needed because all predictors are strictly prior to the selected inspection.",
+    "target": "1 if the selected routine inspection report records `web_direct + web_critical + web_nonCritical > 0` noncompliant items; 0 if all three counts are zero. `web_teachableMoments` is excluded because teachable moments are not citations.",
+    "usefulness": "The prior inspection record is a strong but imperfect signal: direct and critical NCIs are relatively rare, non-critical NCIs are common, and inspection frequency is risk-based. A model must combine prior severity, recency, facility class, and seasonality to beat persistence and base-rate controls. This supports prioritizing which facilities to inspect next with limited inspector capacity."
+  },
+  "rows": {
+    "train": 4856,
+    "eval": 2666,
+    "holdout": 3110
+  },
+  "evaluation_contract": {
+    "access": "isolated_rows",
+    "cross_row_audit": {
+      "auxiliary_files_review": "Only the three declared CSVs are written; no auxiliary evaluation files or fixture labels are shipped.",
+      "probes": [],
+      "rationale": "One row per facility; no target-derived group rates are used as features."
+    },
+    "feature_evidence": {
+      "current_quarter": {
+        "availability": "Derived from the selected inspection date and known at the decision instant.",
+        "source": "DLP web_inspectionDate",
+        "status": "verified"
+      },
+      "current_year": {
+        "availability": "Derived from the selected inspection date and known at the decision instant.",
+        "source": "DLP web_inspectionDate",
+        "status": "verified"
+      },
+      "customer_state": {
+        "availability": "Static address attribute present on the selected row; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, customer_state field",
+        "status": "assumed"
+      },
+      "days_since_prior": {
+        "availability": "Derived from inspection dates; historical real-time availability of the prior report is assumed.",
+        "source": "DLP combined inspections CSV, selected and prior web_inspectionDate fields",
+        "status": "assumed"
+      },
+      "facility_id": {
+        "availability": "Constructed from fields in the current snapshot; present for selected rows. Historical key stability is assumed.",
+        "source": "DLP combined inspections CSV, web_customerNumber and pdf_site_id fields",
+        "status": "assumed"
+      },
+      "license_type": {
+        "availability": "Static attribute present on the selected row; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, licenseType field; APHIS class documentation",
+        "status": "assumed"
+      },
+      "prior_animals_total": {
+        "availability": "Known from the prior routine inspection report; missing values remain blank.",
+        "source": "DLP combined inspections CSV, prior inspection pdf_animals_total field",
+        "status": "assumed"
+      },
+      "prior_any_nci": {
+        "availability": "Computed only from a strictly prior routine inspection; current inspection counts are not used. Historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_direct, web_critical, and web_nonCritical fields",
+        "status": "assumed"
+      },
+      "prior_critical_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_critical field",
+        "status": "assumed"
+      },
+      "prior_direct_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_direct field",
+        "status": "assumed"
+      },
+      "prior_inspection_count": {
+        "availability": "Computed from earlier routine records; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, inspection history dates",
+        "status": "assumed"
+      },
+      "prior_noncritical_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_nonCritical field",
+        "status": "assumed"
+      },
+      "prior_teachable_count": {
+        "availability": "Known from the prior routine inspection report; historical real-time availability is assumed.",
+        "source": "DLP combined inspections CSV, prior inspection web_teachableMoments field",
+        "status": "assumed"
+      },
+      "web_inspectionDate": {
+        "availability": "Observed in the current snapshot; selected rows require a parseable date.",
+        "source": "DLP combined inspections CSV, web_inspectionDate field",
+        "status": "verified"
+      }
+    },
+    "limitations": [
+      "The DLP CSV is a third-party scrape and PDF parse of APHIS reports; extraction errors and occasional wrong-PDF links are possible.",
+      "APHIS posts inspection reports with a lag, so the most recent months can be incomplete; the documented release ends at 2024-12-31.",
+      "Inspection frequency is risk-based and targeted by compliance history, so the sample is not a random audit of all facilities and the label is conditional on being inspected.",
+      "Prior inspection NCI counts are lagged outcomes; the task is a forward prediction, not a causal estimate of the effect of prior violations.",
+      "The binary label pools direct, critical, and non-critical NCIs and does not distinguish severity; teachable moments are excluded.",
+      "The source contains facility names and addresses; released features exclude names and street addresses, but the source is business-identifying.",
+      "The combined CSV is CC BY-SA 4.0; redistribution of derived data must preserve attribution and share-alike.",
+      "The data are current-vintage retrospective and do not prove that the same fields were available in real time at each historical inspection.",
+      "The one-per-facility random sample discards repeat inspections and does not model within-facility dynamics beyond the single prior record.",
+      "Selected facilities whose current NCI counts are indeterminate are excluded rather than assigned a negative label.",
+      "No publication dates or reporting lag are known; timing observations are empty rather than invented."
+    ],
+    "selection": {
+      "evidence": "One selected routine inspection per facility with a strictly prior routine inspection; split by selected web_inspectionDate into fixed half-open windows. Current inspection NCI counts are used only for the label.",
+      "kind": "prediction_time"
+    },
+    "training_label_timing": "unverified",
+    "use": "retrospective_research",
+    "vintage": {
+      "evidence": "Current main-branch DLP combined inspections CSV; source documentation says the release ends at 2024-12-31.",
+      "kind": "current_snapshot"
+    }
+  },
+  "limitations": [
+    "The DLP CSV is a third-party scrape and PDF parse of APHIS reports; extraction errors and occasional wrong-PDF links are possible, as the DLP itself caveats.",
+    "APHIS posts inspection reports with a lag (often about four weeks, sometimes longer), so the most recent months are incomplete; the release ends at 2024-12-31.",
+    "Inspection frequency is risk-based and targeted by compliance history, so the sample is not a random audit of all facilities and the label is conditional on being inspected.",
+    "The prior inspection's NCI counts are lagged outcomes; the task is a forward prediction, not a causal estimate of the effect of prior violations.",
+    "The binary label pools direct, critical, and non-critical NCIs and does not distinguish severity; teachable moments are excluded.",
+    "The source contains facility names and addresses; the released feature set excludes names and street addresses, but the source is business-identifying.",
+    "The combined CSV is CC BY-SA 4.0; any redistribution of the derived data must preserve attribution and share-alike, even if our code is released under CC0.",
+    "The data are current-vintage retrospective and do not prove that the same fields were available in real time at each historical inspection.",
+    "The one-per-facility random sample discards repeat inspections, so it does not model within-facility dynamics beyond the single prior record.",
+    "The DLP CSV is a third-party scrape and PDF parse of APHIS reports; extraction errors and occasional wrong-PDF links are possible.",
+    "APHIS posts inspection reports with a lag, so the most recent months can be incomplete; the documented release ends at 2024-12-31.",
+    "Prior inspection NCI counts are lagged outcomes; the task is a forward prediction, not a causal estimate of the effect of prior violations.",
+    "The source contains facility names and addresses; released features exclude names and street addresses, but the source is business-identifying.",
+    "The combined CSV is CC BY-SA 4.0; redistribution of derived data must preserve attribution and share-alike.",
+    "The one-per-facility random sample discards repeat inspections and does not model within-facility dynamics beyond the single prior record.",
+    "Selected facilities whose current NCI counts are indeterminate are excluded rather than assigned a negative label.",
+    "No publication dates or reporting lag are known; timing observations are empty rather than invented.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "qualification": {
+    "gate_version": "1.6.1",
+    "ok": true
+  }
+}

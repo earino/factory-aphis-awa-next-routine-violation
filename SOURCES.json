@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/README.md",
+    "bytes": 14176,
+    "sha256": "56a33ec2f4cf5f3a3a26f2c020647424dd8946a81f81c4950967b2d4f5790c13",
+    "retrieved_at_unix": 1797721705.076154,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/README.md",
+    "bytes": 14176,
+    "sha256": "56a33ec2f4cf5f3a3a26f2c020647424dd8946a81f81c4950967b2d4f5790c13",
+    "retrieved_at_unix": 1797721705.107395,
+    "transport_attempts": 1
+  },
+  "aphis_inspections.csv": {
+    "url": "https://raw.githubusercontent.com/data-liberation-project/aphis-inspection-reports/main/data/combined/inspections.csv",
+    "bytes": 74118327,
+    "sha256": "a6d0923961bdfca590b16cb1040f8e731eeb3d9f47e4ba1cc18502db0a459154",
+    "retrieved_at_unix": 1797721708.049809,
+    "transport_attempts": 1
+  }
+}

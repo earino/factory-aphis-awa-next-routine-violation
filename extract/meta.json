@@ -1,0 +1,51 @@
+{
+  "name": "aphis-awa-next-routine-violation",
+  "description": "Given a facility's most recent routine Animal Welfare Act inspection record, will its next routine inspection find at least one noncompliant item?",
+  "target": "any_nci",
+  "positive_label": 1,
+  "id_columns": [
+    "facility_id"
+  ],
+  "columns": [
+    "facility_id",
+    "web_inspectionDate",
+    "any_nci",
+    "prior_any_nci",
+    "prior_direct_count",
+    "prior_critical_count",
+    "prior_noncritical_count",
+    "prior_teachable_count",
+    "days_since_prior",
+    "prior_animals_total",
+    "prior_inspection_count",
+    "license_type",
+    "customer_state",
+    "current_year",
+    "current_quarter"
+  ],
+  "rows": {
+    "train": 4856,
+    "eval": 2666,
+    "holdout": 3110
+  },
+  "positive_rate": {
+    "train": 0.07125205930807249,
+    "eval": 0.14591147786946737,
+    "holdout": 0.19935691318327975
+  },
+  "split": {
+    "eval": {
+      "end": "2023-01-01T00:00:00.000",
+      "start": "2021-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "end": "2025-01-01T00:00:00.000",
+      "start": "2023-01-01T00:00:00.000"
+    },
+    "train": {
+      "end": "2021-01-01T00:00:00.000",
+      "start": "2018-01-01T00:00:00.000"
+    }
+  },
+  "split_description": "One row per facility. Fixed-seed (20241204) random selection of one eligible routine inspection per facility. Assign by the selected inspection date: train 2018-01-01 to 2020-12-31; eval 2021-01-01 to 2022-12-31; holdout 2023-01-01 to 2024-12-31. Exclude selected inspections outside those windows. No facility appears in more than one split. No embargo is needed because all predictors are strictly prior to the selected inspection."
+}
